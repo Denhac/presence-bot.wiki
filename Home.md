@@ -9,6 +9,7 @@ raspberry pi, hide it in a cupboard.
 
 ### Example ubuntu
 `apt-get install php7.0 mysql git curl php7.0-mysql php7.0-curl`
+
 `curl -sS https://getcomposer.org/installer | sudo php -- --install-dir=/usr/local/bin --filename=composer`
 
 ## set up
