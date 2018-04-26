@@ -3,24 +3,105 @@
 Presence is a slack bot that tells you who is in the office. Park it on a 
 raspberry pi, hide it in a cupboard.
 
-## prerequisites
+Setup
 
-`php7`, `mysql`, `arp-scan`, `composer`, `curl` - Try getting these with apt-get or brew or whatever
+Step 1. 
+Install the necessary software first:
+sudo apt-get update - update distribution to latest
+sudo apt-get upgrade - upgrade distribution to latest
+sudo apt-get install arp-scan - install arp-scan package
+sudo apt-get install mysql-server - install mysql server
+sudo apt-get install php7.0-mysql - install mysql for php7
+sudo apt-get install curl - install curl 
+sudo apt-get install php7.0-curl - install curl module for php7
+sudo apt-get install libapache2-mod-php7.0 - install Module for php7 
 
-### Example ubuntu
-`apt-get install php7.0 mysql git curl php7.0-mysql php7.0-curl`
+Install php7: 
 
-`curl -sS https://getcomposer.org/installer | sudo php -- --install-dir=/usr/local/bin --filename=composer`
+echo "deb http://repozytorium.mati75.eu/raspbian jessie-backports main contrib non-free" >> /etc/apt/sources.list
+echo "#deb-src http://repozytorium.mati75.eu/raspbian jessie-backports main contrib non-free" >> /etc/apt/sources.list
 
-## set up
-1. After cloning this repository run `composer install`
-2. copy the `.env.example` with your own information to `.env`
-3. run `php presence database` to set up the database.
-4. Set up a minutely cron task under root that runs `php presence 
-scan`.
-5. `php presence bot` will start up the bot, it needs root permision to do 
-the arp scan, so either sudo or use root. Make sure you have a valid token from here https://www.slack.com/apps/A0F7YS25R-bots
-5. Verify the bot works via `@presence help`
+sudo gpg --keyserver pgpkeys.mit.edu --recv-key CCD91D6111A06851
+
+sudo su
+gpg --armor --export CCD91D6111A06851 | apt-key add -
+Exit
+sudo apt-get install php7.0 php7.0-opcache
+
+
+Step 2. 
+Create a database
+mysql -uroot -p
+create database presence;
+Exit
+Step 3. 
+Clone repository locally 
+
+Git clone https://github.com/Denhac/presence-bot
+
+Step 4. 
+Install mbstring and composer
+Install mbstring first
+sudo apt-get install php7.0-mbstring
+
+B. Run composer in the presence-bot directory
+
+	composer install
+
+Composer update after installation
+
+Step 5. 
+Create a .env file
+cd presence-bot/
+Sudo nano .env
+DB_HOST=localhost
+DB_NAME=presence
+DB_USERNAME=
+DB_PASSWORD=
+BOT_TOKEN=
+SUPPORT_EMAIL=
+Step 6. 
+Cron Task Setup
+
+sudo crontab -e
+Also add in this line
+@reboot cd  /home/pi/presence-bot/ && php presence bot
+1 * * * *  /home/pi/presence-bot/ php presence scan
+Set up a minutely cron task under root that runs php presence scan.
+php presence bot will start up the bot, it needs root permision to do the arp scan, so either sudo or use root. Make sure you have a valid token from here https://www.slack.com/apps/A0F7YS25R-bots
+Verify the bot works via @presence help
+
+Step 6. 
+Starting the bot
+Run the command php presence database to set up the database.
+Edit sudo 
+Set up a minutely cron task under root that runs php presence scan.
+
+Step 7
+Create SystemD and start File 
+
+[Unit]
+Description=Presence Service
+[Service]
+ExecStart=/usr/bin/php /home/pi/presence-bot/presence bot
+Restart=always
+RestartSec=3
+StandardOutput=syslog
+StandardError=syslog
+SyslogIdentifier=Presence Service
+User=root
+Group=root
+[Install]
+WantedBy=multi-user.target
+
+
+ $ sudo systemctl stop callvpnstart.service  
+ $ sudo systemctl disable callvpnstart.service  
+ $ sudo systemctl daemon-reload 
+ $ sudo systemctl enable callvpnstart.service 
+ $ sudo systemctl start callvpnstart.service
+
+sudo php presence bot will start up the bot
 
 ## bot commands
 the bot is triggered via `presence` or `@{thbotsusername}`
