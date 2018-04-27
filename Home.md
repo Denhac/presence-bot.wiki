@@ -73,37 +73,43 @@ Set up a minutely cron task under root that runs php presence scan.
 php presence bot will start up the bot, it needs root permision to do the arp scan, so either sudo or use root. Make sure you have a valid token from here https://www.slack.com/apps/A0F7YS25R-bots
 Verify the bot works via @presence help
 
-Step 6. 
-* Starting the bot
+# Step 7: Starting the bot
+
 * Run the command php presence database to set up the database.
 * Edit sudo 
 * Set up a minutely cron task under root that runs php presence scan.
 
-Step 7
-Create SystemD and start File 
+# Step 8: Create SystemD and start File 
 
-[Unit]
-Description=Presence Service
-[Service]
-ExecStart=/usr/bin/php /home/pi/presence-bot/presence bot
-Restart=always
-RestartSec=3
-StandardOutput=syslog
-StandardError=syslog
-SyslogIdentifier=Presence Service
-User=root
-Group=root
-[Install]
-WantedBy=multi-user.target
+     [Unit]
+     Description=Presence Service
+     [Service]
+     ExecStart=/usr/bin/php /home/pi/presence-bot/presence bot
+     Restart=always
+     RestartSec=3
+     StandardOutput=syslog
+     StandardError=syslog
+     SyslogIdentifier=Presence Service
+     User=root
+     Group=root
+     [Install]
+     WantedBy=multi-user.target
 
+# Step 9: Start the bot
+
+     sudo php presence bot will start up the bot
+
+
+Commands to enable the service
+     $ sudo systemctl enable callvpnstart.service
 
 *  $ sudo systemctl stop callvpnstart.service  
 *  $ sudo systemctl disable callvpnstart.service  
 *  $ sudo systemctl daemon-reload 
-*  $ sudo systemctl enable callvpnstart.service 
+ 
 *  $ sudo systemctl start callvpnstart.service
 
-sudo php presence bot will start up the bot
+
 
 ## bot commands
 the bot is triggered via `presence` or `@{thbotsusername}`
