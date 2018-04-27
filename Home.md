@@ -5,41 +5,41 @@ raspberry pi, hide it in a cupboard.
 
 Setup
 
-Step 1. 
-Install the necessary software first:
-sudo apt-get update - update distribution to latest
-sudo apt-get upgrade - upgrade distribution to latest
-sudo apt-get install arp-scan - install arp-scan package
-sudo apt-get install mysql-server - install mysql server
-sudo apt-get install php7.0-mysql - install mysql for php7
-sudo apt-get install curl - install curl 
-sudo apt-get install php7.0-curl - install curl module for php7
-sudo apt-get install libapache2-mod-php7.0 - install Module for php7 
+# Step 1. Install the necessary software first:
+* sudo apt-get update - update distribution to latest
+* sudo apt-get upgrade - upgrade distribution to latest
+* sudo apt-get install arp-scan - install arp-scan package
+* sudo apt-get install mysql-server - install mysql server
+* sudo apt-get install php7.0-mysql - install mysql for php7
+* sudo apt-get install curl - install curl 
+* sudo apt-get install php7.0-curl - install curl module for php7
+* sudo apt-get install libapache2-mod-php7.0 - install Module for php7 
 
 Install php7: 
 
-echo "deb http://repozytorium.mati75.eu/raspbian jessie-backports main contrib non-free" >> /etc/apt/sources.list
-echo "#deb-src http://repozytorium.mati75.eu/raspbian jessie-backports main contrib non-free" >> /etc/apt/sources.list
+* echo "deb http://repozytorium.mati75.eu/raspbian jessie-backports main contrib non-free" >> /etc/apt/sources.list
+* echo "#deb-src http://repozytorium.mati75.eu/raspbian jessie-backports main contrib non-free" >> /etc/apt/sources.list
 
-sudo gpg --keyserver pgpkeys.mit.edu --recv-key CCD91D6111A06851
+* sudo gpg --keyserver pgpkeys.mit.edu --recv-key CCD91D6111A06851
 
-sudo su
-gpg --armor --export CCD91D6111A06851 | apt-key add -
-Exit
-sudo apt-get install php7.0 php7.0-opcache
+* sudo su
+* gpg --armor --export CCD91D6111A06851 | apt-key add -
+* Exit
+* sudo apt-get install php7.0 php7.0-opcache
 
 
-Step 2. 
-Create a database
-mysql -uroot -p
-create database presence;
-Exit
-Step 3. 
+# # Step 2. 
+* Create a database
+* mysql -uroot -p
+* create database presence;
+* Exit
+
+# Step 3. 
 Clone repository locally 
 
 Git clone https://github.com/Denhac/presence-bot
 
-Step 4. 
+# Step 4. 
 Install mbstring and composer
 Install mbstring first
 sudo apt-get install php7.0-mbstring
@@ -50,7 +50,7 @@ B. Run composer in the presence-bot directory
 
 Composer update after installation
 
-Step 5. 
+# Step 5. 
 Create a .env file
 cd presence-bot/
 Sudo nano .env
@@ -72,10 +72,10 @@ php presence bot will start up the bot, it needs root permision to do the arp sc
 Verify the bot works via @presence help
 
 Step 6. 
-Starting the bot
-Run the command php presence database to set up the database.
-Edit sudo 
-Set up a minutely cron task under root that runs php presence scan.
+* Starting the bot
+* Run the command php presence database to set up the database.
+* Edit sudo 
+* Set up a minutely cron task under root that runs php presence scan.
 
 Step 7
 Create SystemD and start File 
@@ -95,11 +95,11 @@ Group=root
 WantedBy=multi-user.target
 
 
- $ sudo systemctl stop callvpnstart.service  
- $ sudo systemctl disable callvpnstart.service  
- $ sudo systemctl daemon-reload 
- $ sudo systemctl enable callvpnstart.service 
- $ sudo systemctl start callvpnstart.service
+*  $ sudo systemctl stop callvpnstart.service  
+*  $ sudo systemctl disable callvpnstart.service  
+*  $ sudo systemctl daemon-reload 
+*  $ sudo systemctl enable callvpnstart.service 
+*  $ sudo systemctl start callvpnstart.service
 
 sudo php presence bot will start up the bot
 
