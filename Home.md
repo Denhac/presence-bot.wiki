@@ -28,7 +28,7 @@ Install php7:
 * sudo apt-get install php7.0 php7.0-opcache
 
 
-# # Step 2. 
+# Step 2. 
 * Create a database
 * mysql -uroot -p
 * create database presence;
@@ -53,14 +53,14 @@ Composer update after installation
 # Step 5. 
 Create a .env file
 
-cd presence-bot/
-Sudo nano .env
-DB_HOST=localhost
-DB_NAME=presence
-DB_USERNAME=
-DB_PASSWORD=
-BOT_TOKEN=
-SUPPORT_EMAIL=
+* cd presence-bot/
+* Sudo nano .env
+* DB_HOST=localhost
+* DB_NAME=presence
+* DB_USERNAME=
+* DB_PASSWORD=
+* BOT_TOKEN=
+* SUPPORT_EMAIL=
 
 # Step 6. 
 Cron Task Setup
