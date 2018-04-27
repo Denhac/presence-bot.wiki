@@ -52,6 +52,7 @@ Composer update after installation
 
 # Step 5. 
 Create a .env file
+
 cd presence-bot/
 Sudo nano .env
 DB_HOST=localhost
@@ -60,7 +61,8 @@ DB_USERNAME=
 DB_PASSWORD=
 BOT_TOKEN=
 SUPPORT_EMAIL=
-Step 6. 
+
+# Step 6. 
 Cron Task Setup
 
 sudo crontab -e
