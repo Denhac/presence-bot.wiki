@@ -6,14 +6,14 @@ raspberry pi, hide it in a cupboard.
 Setup
 
 # Step 1: Install the necessary software first:
-* sudo apt-get update - update distribution to latest
-* sudo apt-get upgrade - upgrade distribution to latest
-* sudo apt-get install arp-scan - install arp-scan package
-* sudo apt-get install mysql-server - install mysql server
-* sudo apt-get install php7.0-mysql - install mysql for php7
-* sudo apt-get install curl - install curl 
-* sudo apt-get install php7.0-curl - install curl module for php7
-* sudo apt-get install libapache2-mod-php7.0 - install Module for php7 
+    sudo apt-get update - update distribution to latest
+    sudo apt-get upgrade - upgrade distribution to latest
+    sudo apt-get install arp-scan - install arp-scan package
+    sudo apt-get install mysql-server - install mysql server
+    sudo apt-get install php7.0-mysql - install mysql for php7
+    sudo apt-get install curl - install curl 
+    sudo apt-get install php7.0-curl - install curl module for php7
+    sudo apt-get install libapache2-mod-php7.0 - install Module for php7 
 
 Install php7: 
 
