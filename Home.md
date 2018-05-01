@@ -17,26 +17,28 @@ Setup
 
 Install php7: 
 
-* echo "deb http://repozytorium.mati75.eu/raspbian jessie-backports main contrib non-free" >> /etc/apt/sources.list
-* echo "#deb-src http://repozytorium.mati75.eu/raspbian jessie-backports main contrib non-free" >> /etc/apt/sources.list
+    echo "deb http://repozytorium.mati75.eu/raspbian jessie-backports main contrib non-free" >> /etc/apt/sources.list
+    echo "#deb-src http://repozytorium.mati75.eu/raspbian jessie-backports main contrib non-free" >> /etc/apt/sources.list
 
-* sudo gpg --keyserver pgpkeys.mit.edu --recv-key CCD91D6111A06851
+    sudo gpg --keyserver pgpkeys.mit.edu --recv-key CCD91D6111A06851
 
-* sudo su
-* gpg --armor --export CCD91D6111A06851 | apt-key add -
-* Exit
-* sudo apt-get install php7.0 php7.0-opcache
+    sudo su
+
+    gpg --armor --export CCD91D6111A06851 | apt-key add -
+
+    Exit
+    sudo apt-get install php7.0 php7.0-opcache
 
 
 # Step 2: Create a database
 
-* mysql -uroot -p
-* create database presence;
-* Exit
+    mysql -uroot -p
+    create database presence;
+    Exit
 
 # Step 3: Clone repository locally 
 
-Git clone https://github.com/Denhac/presence-bot
+    Git clone https://github.com/Denhac/presence-bot
 
 # Step 4: Install mbstring and composer
 
@@ -76,9 +78,10 @@ Verify the bot works via @presence help
 
 # Step 7: Starting the bot
 
-* Run the command **php presence database** to set up the database.
-* Edit sudo 
-* Set up a minutely cron task under root that runs php presence scan.
+    Run the command **php presence database** to set up the database.
+
+Edit sudo 
+    Set up a minutely cron task under root that runs php presence scan.
 
 # Step 8: Create SystemD and start File 
 
@@ -102,13 +105,14 @@ Verify the bot works via @presence help
 
 
 Commands to enable the service
+
      $ sudo systemctl enable 
 
-*  $ sudo systemctl stop  
-*  $ sudo systemctl disable  
-*  $ sudo systemctl daemon-reload 
+     $ sudo systemctl stop  
+     $ sudo systemctl disable  
+     $ sudo systemctl daemon-reload 
  
-*  $ sudo systemctl start c
+     $ sudo systemctl start c
 
 ## bot commands
 the bot is triggered via `presence` or `@{thbotsusername}`
