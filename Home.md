@@ -20,13 +20,8 @@ Install php7:
     echo "deb http://repozytorium.mati75.eu/raspbian jessie-backports main contrib non-free" >> /etc/apt/sources.list
     echo "#deb-src http://repozytorium.mati75.eu/raspbian jessie-backports main contrib non-free" >> /etc/apt/sources.list
 
-    sudo gpg --keyserver pgpkeys.mit.edu --recv-key CCD91D6111A06851
-
     sudo su
 
-    gpg --armor --export CCD91D6111A06851 | apt-key add -
-
-    Exit
     sudo apt-get install php7.0 php7.0-opcache
 
 
