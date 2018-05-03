@@ -45,6 +45,10 @@ Run composer in the presence-bot directory
 
     composer install
 
+    curl -sS https://getcomposer.org/installer | php
+
+    sudo mv composer.phar /usr/local/bin/composer
+
 Composer update after installation
 
 # Step 5: Create a .env file
