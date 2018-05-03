@@ -51,6 +51,11 @@ Run composer in the presence-bot directory
 
 Composer update after installation
 
+    composer update
+
+    root@raspberrypi:/home/pi/presence-bot# ls
+     composer.json  composer.lock  composer.phar  LICENSE  presence	README.md  src	vendor
+
 # Step 5: Create a .env file
 
           cd presence-bot/
