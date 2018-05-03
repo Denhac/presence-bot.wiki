@@ -33,17 +33,17 @@ Install php7:
 
 # Step 3: Clone repository locally 
 
-    Git clone https://github.com/Denhac/presence-bot
+    git clone https://github.com/Denhac/presence-bot
 
 # Step 4: Install mbstring and composer
 
 Install mbstring first
 
-        sudo apt-get install php7.0-mbstring
+    sudo apt-get install php7.0-mbstring
 
 Run composer in the presence-bot directory
 
-	composer install
+    composer install
 
 Composer update after installation
 
