@@ -48,14 +48,13 @@ Install mbstring first
 
     sudo apt-get install php7.0-mbstring
 
-Run composer in the presence-bot directory
 
-    composer install
 
     curl -sS https://getcomposer.org/installer | php
 
     sudo mv composer.phar /usr/local/bin/composer
-
+Run composer in the presence-bot directory
+composer install
 Composer update after installation
 
     composer update
