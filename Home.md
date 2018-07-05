@@ -40,6 +40,7 @@ type exit and hit enter
 # Step 3: Clone repository locally 
 
     git clone https://github.com/Denhac/presence-bot
+(You may need to install git using the command "sudo apt-get install git")
 
 # Step 4: Install mbstring and composer
 
