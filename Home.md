@@ -17,19 +17,25 @@ Setup
 
 Install php7: 
 
+sudo su
+
     echo "deb http://repozytorium.mati75.eu/raspbian jessie-backports main contrib non-free" >> /etc/apt/sources.list
+
     echo "#deb-src http://repozytorium.mati75.eu/raspbian jessie-backports main contrib non-free" >> /etc/apt/sources.list
 
-    sudo su
+apt-get install php7.0 
 
-    sudo apt-get install php7.0 php7.0-opcache
+apt-get install php7.0-opcache - this may already be installed
+
+type exit and hit enter
 
 
-# Step 2: Create a database
+# Step 2: Create a database and root database user
 
     mysql -uroot -p
+    now enter a password for the root user for the database
     create database presence;
-    Exit
+    exit
 
 # Step 3: Clone repository locally 
 
