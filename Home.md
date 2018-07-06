@@ -17,17 +17,17 @@ Setup
 
 Install php7: 
 
-sudo su
+    sudo su
 
     echo "deb http://repozytorium.mati75.eu/raspbian jessie-backports main contrib non-free" >> /etc/apt/sources.list
 
     echo "#deb-src http://repozytorium.mati75.eu/raspbian jessie-backports main contrib non-free" >> /etc/apt/sources.list
 
-apt-get install php7.0 
+    apt-get install php7.0 
 
-apt-get install php7.0-opcache - this may already be installed
+    apt-get install php7.0-opcache - this may already be installed
 
-type exit and hit enter
+    type exit and hit enter
 
 
 # Step 2: Create a database and root database user
@@ -40,7 +40,7 @@ type exit and hit enter
 # Step 3: Clone repository locally 
 
     git clone https://github.com/Denhac/presence-bot
-(You may need to install git using the command "sudo apt-get install git")
+    (You may need to install git using the command "sudo apt-get install git")
 
 # Step 4: Install mbstring and composer
 
@@ -48,13 +48,14 @@ Install mbstring first
 
     sudo apt-get install php7.0-mbstring
 
-
-
     curl -sS https://getcomposer.org/installer | php
 
     sudo mv composer.phar /usr/local/bin/composer
+
 Run composer in the presence-bot directory
-composer install
+
+    composer install
+
 Composer update after installation
 
     composer update
@@ -76,24 +77,22 @@ Composer update after installation
           SUPPORT_EMAIL=
 
 # Step 6: Cron Task Setup
-
+Set up a minutely cron task under root that runs php presence scan.
     sudo crontab -e
 
-Also add in this line
+Add in this line at the end. 
 
    @reboot cd  /home/pi/presence-bot/ && php presence bot
    1 * * * *  /home/pi/presence-bot/ php presence scan
-   Set up a minutely cron task under root that runs php presence scan.
+   
 
-The command **php presence bot** will start up the bot, it needs root permission to do the arp scan, so either sudo or use root. Make sure you have a valid token from here https://www.slack.com/apps/A0F7YS25R-bots
+The command **php presence bot** will start up the bot, it needs root permission to do the arp scan, so either sudo or use root. 
+Make sure you have a valid token from here https://www.slack.com/apps/A0F7YS25R-bots
 Verify the bot works via @presence help
 
 # Step 7: Starting the bot
 
-    Run the command **php presence database** to set up the database.
-
-Edit sudo 
-    Set up a minutely cron task under root that runs php presence scan.
+    Run the command **php presence bot** to start the bot
 
 # Step 8: Create SystemD and start File 
 
@@ -121,10 +120,12 @@ Commands to enable the service
      $ sudo systemctl enable 
 
      $ sudo systemctl stop  
+
      $ sudo systemctl disable  
+
      $ sudo systemctl daemon-reload 
  
-     $ sudo systemctl start c
+     $ sudo systemctl start 
 
 ## bot commands
 the bot is triggered via `presence` or `@{thbotsusername}`
