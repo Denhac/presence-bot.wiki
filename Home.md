@@ -90,9 +90,12 @@ The command **php presence bot** will start up the bot, it needs root permission
 Make sure you have a valid token from here https://www.slack.com/apps/A0F7YS25R-bots
 Verify the bot works via @presence help
 
-# Step 7: Starting the bot
+# Step 7: Starting the database and presence bot
+Make sure you're in the presence-bot directory and run the following commands
 
+    Run the command **sudo php presence database** to start the database
     Run the command **php presence bot** to start the bot
+    
 
 # Step 8: Create SystemD and start File 
 
