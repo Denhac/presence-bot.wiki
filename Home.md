@@ -87,11 +87,15 @@ Composer update after installation
    
 
 # Step 7: Starting the database and presence bot
+The command **php presence bot** will start up the bot, it needs root permission to do the arp scan, so either sudo or use root. 
+Make sure you have a valid token from here https://www.slack.com/apps/A0F7YS25R-bots
+
 Make sure you're in the presence-bot directory and run the following commands
 
     Run the command **sudo php presence database** to start the database
     Run the command **php presence bot** to start the bot
     
+Verify the bot works via @presence help in any Slack channel or directly with the bot. 
 
 # Step 8: Create SystemD and start File 
 
@@ -109,25 +113,19 @@ Make sure you're in the presence-bot directory and run the following commands
      [Install]
      WantedBy=multi-user.target
 
-# Step 9: Start the bot
-
-     **sudo php presence bot** will start up the bot
-
-The command **php presence bot** will start up the bot, it needs root permission to do the arp scan, so either sudo or use root. 
-Make sure you have a valid token from here https://www.slack.com/apps/A0F7YS25R-bots
-Verify the bot works via @presence help
+# Step 9: Enabling the bot to run at startup as a service. 
 
 Commands to enable the service
 
-     $ sudo systemctl enable 
+     $ sudo systemctl enable  
+     $ sudo systemctl start 
 
+Other helpful systemd commands
      $ sudo systemctl stop  
 
      $ sudo systemctl disable  
 
      $ sudo systemctl daemon-reload 
- 
-     $ sudo systemctl start 
 
 ## bot commands
 the bot is triggered via `presence` or `@{thbotsusername}`
