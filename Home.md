@@ -77,10 +77,10 @@ Composer update after installation
           SUPPORT_EMAIL=
 
 # Step 6: Cron Task Setup
-Set up a minutely cron task under root that runs php presence scan.
+     Set up a minutely cron task under root that runs php presence scan.
     sudo crontab -e
 
-Add in this line at the end. 
+     Add in this line at the end. 
 
    @reboot cd  /home/pi/presence-bot/ && php presence bot
    1 * * * *  /home/pi/presence-bot/ php presence scan
