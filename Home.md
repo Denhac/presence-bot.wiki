@@ -86,10 +86,6 @@ Add in this line at the end.
    1 * * * *  /home/pi/presence-bot/ php presence scan
    
 
-The command **php presence bot** will start up the bot, it needs root permission to do the arp scan, so either sudo or use root. 
-Make sure you have a valid token from here https://www.slack.com/apps/A0F7YS25R-bots
-Verify the bot works via @presence help
-
 # Step 7: Starting the database and presence bot
 Make sure you're in the presence-bot directory and run the following commands
 
@@ -115,8 +111,11 @@ Make sure you're in the presence-bot directory and run the following commands
 
 # Step 9: Start the bot
 
-     sudo php presence bot will start up the bot
+     **sudo php presence bot** will start up the bot
 
+The command **php presence bot** will start up the bot, it needs root permission to do the arp scan, so either sudo or use root. 
+Make sure you have a valid token from here https://www.slack.com/apps/A0F7YS25R-bots
+Verify the bot works via @presence help
 
 Commands to enable the service
 
