@@ -65,7 +65,9 @@ Composer update after installation
 # Step 5: Create a .env file
 
           cd presence-bot/
-          Sudo nano .env
+
+          sudo nano .env
+
           DB_HOST=localhost
           DB_NAME=presence
           DB_USERNAME=
