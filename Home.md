@@ -67,12 +67,7 @@ Composer update after installation
           BOT_TOKEN=
           SUPPORT_EMAIL=
 
-# Step 7: Database migration setup
-
-     sudo php presence database
-        
-
-# Step 8: Cron Task Setup
+# Step 6: Cron Task Setup
      Set up a minutely cron task under root that runs php presence scan.
     sudo crontab -e
 
@@ -82,7 +77,7 @@ Composer update after installation
    1 * * * *  /home/pi/presence-bot/ php presence scan
    
 
-# Step 9: Starting the database and presence bot
+# Step 7: Starting the database and presence bot
 The command **php presence bot** will start up the bot, it needs root permission to do the arp scan, so either sudo or use root. 
 
 
