@@ -20,7 +20,7 @@ Setup
     
 # Step 2: Create a database and root database user
 
-    mysql -uroot -p
+    sudo mysql -uroot -p
     now enter a password for the root user for the database
     create database presence;
     exit
