@@ -14,22 +14,10 @@ Setup
     sudo apt-get install curl - install curl 
     sudo apt-get install php7.0-curl - install curl module for php7
     sudo apt-get install libapache2-mod-php7.0 - install Module for php7 
+    sudo apt-get install php7.0 
+    sudo apt-get install php7.0-opcache - this may already be installed
 
-Install php7: 
-
-    sudo su
-
-    echo "deb http://repozytorium.mati75.eu/raspbian jessie-backports main contrib non-free" >> /etc/apt/sources.list
-
-    echo "#deb-src http://repozytorium.mati75.eu/raspbian jessie-backports main contrib non-free" >> /etc/apt/sources.list
-
-    apt-get install php7.0 
-
-    apt-get install php7.0-opcache - this may already be installed
-
-    type exit and hit enter
-
-
+    
 # Step 2: Create a database and root database user
 
     mysql -uroot -p
