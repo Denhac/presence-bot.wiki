@@ -54,7 +54,7 @@ Composer update after installation
      root@raspberrypi:/home/pi/presence-bot# 
      composer.json  composer.lock  composer.phar  LICENSE  presence	README.md  src	vendor
 
-# Step 5: Create a .env file
+# Step 5: Create a .env file. Make sure you have a valid token from here https://www.slack.com/apps/A0F7YS25R-bots
 
           cd presence-bot/
 
@@ -67,7 +67,12 @@ Composer update after installation
           BOT_TOKEN=
           SUPPORT_EMAIL=
 
-# Step 6: Cron Task Setup
+# Step 7: Database migration setup
+
+     sudo php presence database
+        
+
+# Step 8: Cron Task Setup
      Set up a minutely cron task under root that runs php presence scan.
     sudo crontab -e
 
@@ -77,14 +82,14 @@ Composer update after installation
    1 * * * *  /home/pi/presence-bot/ php presence scan
    
 
-# Step 7: Starting the database and presence bot
+# Step 9: Starting the database and presence bot
 The command **php presence bot** will start up the bot, it needs root permission to do the arp scan, so either sudo or use root. 
-Make sure you have a valid token from here https://www.slack.com/apps/A0F7YS25R-bots
+
 
 Make sure you're in the presence-bot directory and run the following commands
 
-    Run the command **sudo php presence database** to start the database
-    Run the command **php presence bot** to start the bot
+    sudo php presence database to start the database
+    sudo php presence bot to start the bot
     
 Verify the bot works via @presence help in any Slack channel or directly with the bot. 
 
