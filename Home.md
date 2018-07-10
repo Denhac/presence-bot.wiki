@@ -48,7 +48,10 @@ Composer update after installation
 
     composer update
 
-    root@raspberrypi:/home/pi/presence-bot# ls
+    To verify if composer installed and setup correctly run the *ls* command
+
+
+     root@raspberrypi:/home/pi/presence-bot# 
      composer.json  composer.lock  composer.phar  LICENSE  presence	README.md  src	vendor
 
 # Step 5: Create a .env file
