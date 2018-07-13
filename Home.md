@@ -68,23 +68,26 @@ Composer update after installation
           SUPPORT_EMAIL=
 
 # Step 6: Cron Task Setup
-     Set up a minutely cron task under root that runs php presence scan.
+    
+Set up a minutely cron task under root that runs php presence scan.
+
     sudo crontab -e
 
-     Add in this line at the end. 
+Then add in this line at the end. 
 
-   @reboot cd  /home/pi/presence-bot/ && php presence bot
-   1 * * * *  /home/pi/presence-bot/ php presence scan
+         */1 * * * * /usr/bin/php /home/pi/presence-bot/presence scan
    
 
 # Step 7: Starting the database and presence bot
-The command **php presence bot** will start up the bot, it needs root permission to do the arp scan, so either sudo or use root. 
+The command "php presence bot" will start up the bot, it needs root permission to do the arp scan, so either sudo or use root. 
+
+    sudo php presence bot
 
 
 Make sure you're in the presence-bot directory and run the following commands
 
-    sudo php presence database to start the database
-    sudo php presence bot to start the bot
+    sudo php presence database << This will start the database
+    sudo php presence bot << This will start the bot
     
 Verify the bot works via @presence help in any Slack channel or directly with the bot. 
 
