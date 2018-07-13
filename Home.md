@@ -81,17 +81,15 @@ Then add in this line at the end.
 # Step 7: Starting the database and presence bot
 The command "php presence bot" will start up the bot, it needs root permission to do the arp scan, so either sudo or use root. 
 
-    sudo php presence bot
-
 
 Make sure you're in the presence-bot directory and run the following commands
 
     sudo php presence database << This will start the database
     sudo php presence bot << This will start the bot
     
-Verify the bot works via @presence help in any Slack channel or directly with the bot. 
+Now verify the bot works via @presence help in any Slack channel or directly with the bot. 
 
-# Step 8: Create SystemD and start File 
+# Step 8: Create a systemd file so that the bot will start and run when the operating starts.  
 
      [Unit]
      Description=Presence Service
