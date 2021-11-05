@@ -28,12 +28,13 @@ Park it on a Raspberry Pi, hide it in a cupboard.
     2.C (Confirm if the MySQL server is running) sudo service mysql status
       Output should look something similar to this if this MySQL server is up and running:  * /usr/bin/mysqladmin  Ver 8.0.27-0ubuntu0.20.04.1 for Linux on x86_64 ((Ubuntu)) Copyright (c) 2000, 2021, Oracle and/or its affiliates. 
 
-# Step 3: Create a MySQL database and root database user   2.B Create the database. 
-    3.B.1 Enter the command: sudo mysql -uroot -p
-    3.B.2 When prompted enter your sudo password
-    3.B.3 When prompted enter a password for root user of the database. **Please remember to store the database password**
-    3.B.4 You are now in the mysql command line. Enter the command: create database presence;
-    3.B.4 Exit the mysql command line. Enter the command: exit
+# Step 3: Create a MySQL database and root database user   
+    3.A Create the database. 
+    3.B Enter the command: sudo mysql -uroot -p
+    3.C When prompted enter your sudo password
+    3.D When prompted enter a password for root user of the database. **Please remember to store the database password**
+    3.E You are now in the mysql command line. Enter the command: create database presence;
+    3.F Exit the mysql command line. Enter the command: exit
 
 # Step 4: Clone repository locally 
 
