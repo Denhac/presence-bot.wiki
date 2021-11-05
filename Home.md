@@ -22,25 +22,26 @@ Park it on a Raspberry Pi, hide it in a cupboard.
     1.N (Install the libapache2-mod-php7.0 module for php7. This may already be installed) sudo apt-get install libapache2-mod-php7.0
     1.O (Install the php7.0-opcache module. This may already be installed) sudo apt-get install php7.0-opcache 
 
-# Step 2: Create a MySQL database and root database user
-    2.A (Confirm if the MySQL server is running) sudo service mysql status
+# Step 2: Confirm if the MySQL server is running
+    2.A  sudo service mysql status
       If you receive the message  * MySQL is stopped. Then move on to step 2.A.2
     2.B (Start the MySQL server) sudo service mysql start. 
     2.C (Confirm if the MySQL server is running) sudo service mysql status
       Output should look something similar to this if this MySQL server is up and running:  * /usr/bin/mysqladmin  Ver 8.0.27-0ubuntu0.20.04.1 for Linux on x86_64 ((Ubuntu)) Copyright (c) 2000, 2021, Oracle and/or its affiliates. 
-   2.B Create the database. 
-    2.B.1 Enter the command: sudo mysql -uroot -p
-    2.B.2 When prompted enter your sudo password
-    2.B.3 When prompted enter a password for root user of the database. **Please remember to store the database password**
-    2.B.4 You are now in the mysql command line. Enter the command: create database presence;
-    2.B.4 Exit the mysql command line. Enter the command: exit
 
-# Step 3: Clone repository locally 
+# Step 3: Create a MySQL database and root database user   2.B Create the database. 
+    3.B.1 Enter the command: sudo mysql -uroot -p
+    3.B.2 When prompted enter your sudo password
+    3.B.3 When prompted enter a password for root user of the database. **Please remember to store the database password**
+    3.B.4 You are now in the mysql command line. Enter the command: create database presence;
+    3.B.4 Exit the mysql command line. Enter the command: exit
+
+# Step 4: Clone repository locally 
 
     git clone https://github.com/Denhac/presence-bot
     (You may need to install git first using the command "sudo apt-get install git")
 
-# Step 4: Install mbstring and composer
+# Step 5: Install mbstring and composer
 
     Install mbstring first
 
@@ -64,7 +65,7 @@ Composer update after installation
      root@raspberrypi:/home/pi/presence-bot# 
      composer.json  composer.lock  composer.phar  LICENSE  presence	README.md  src	vendor
 
-# Step 5: Create a .env file. Make sure you have a valid token from here https://www.slack.com/apps/A0F7YS25R-bots
+# Step 6: Create a .env file. Make sure you have a valid token from here https://www.slack.com/apps/A0F7YS25R-bots
 
           cd presence-bot/
 
@@ -77,7 +78,7 @@ Composer update after installation
           BOT_TOKEN=
           SUPPORT_EMAIL=
 
-# Step 6: Cron Task Setup
+# Step 7: Cron Task Setup
     
 Set up a minutely cron task under root that runs php presence scan.
 
@@ -88,7 +89,7 @@ Then add in this line at the end.
          */1 * * * * /usr/bin/php /home/pi/presence-bot/presence scan
    
 
-# Step 7: Starting the database and presence bot
+# Step 8: Starting the database and presence bot
 The command "php presence bot" will start up the bot, it needs root permission to do the arp scan, so either sudo or use root. 
 
 
@@ -99,7 +100,7 @@ Make sure you're in the presence-bot directory and run the following commands
     
 Now verify the bot works via @presence help in any Slack channel or directly with the bot. 
 
-# Step 8: Create a systemd file so that the bot will start and run when the operating starts.  
+# Step 9: Create a systemd file so that the bot will start and run when the operating starts.  
 
      [Unit]
      Description=Presence Service
@@ -115,7 +116,7 @@ Now verify the bot works via @presence help in any Slack channel or directly wit
      [Install]
      WantedBy=multi-user.target
 
-# Step 9: Enabling the bot to run at startup as a service. 
+# Step 10: Enabling the bot to run at startup as a service. 
 
 Commands to enable the service
 
