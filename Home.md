@@ -6,7 +6,7 @@ Park it on a Raspberry Pi, hide it in a cupboard.
 # Setup
 
 # Step 1: Install the necessary software first (Debian Based Linux Distro):
-   * 1.A (Update distribution to latest version) sudo apt-get update 
+    1. A (Update distribution to latest version) sudo apt-get update 
    * 1.B (Upgrade distribution to latest version) sudo apt-get upgrade 
    * 1.C (Install arp-scan) sudo apt-get install arp-scan 
    * 1.D (Install mysql server) sudo apt-get install mysql-server
