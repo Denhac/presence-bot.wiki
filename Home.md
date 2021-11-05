@@ -23,17 +23,15 @@ Park it on a Raspberry Pi, hide it in a cupboard.
     1.O (Install the php7.0-opcache module. This may already be installed) sudo apt-get install php7.0-opcache 
 
 # Step 2: Create a MySQL database and root database user
-    2.A.1 (Confirm if the MySQL server is running) sudo service mysql status
+    2.A (Confirm if the MySQL server is running) sudo service mysql status
       If you receive the message  * MySQL is stopped. Then move on to step 2.A.2
-    2.A.2 (Start the MySQL server) sudo service mysql start. 
-    2.A.3 (Confirm if the MySQL server is running) sudo service mysql status
-      Output should look something similar to this if this MySQL server is up and running:  * /usr/bin/mysqladmin  Ver 8.0.27-0ubuntu0.20.04.1 for Linux on x86_64 ((Ubuntu))
-Copyright (c) 2000, 2021, Oracle and/or its affiliates. 
-
+    2.B (Start the MySQL server) sudo service mysql start. 
+    2.C (Confirm if the MySQL server is running) sudo service mysql status
+      Output should look something similar to this if this MySQL server is up and running:  * /usr/bin/mysqladmin  Ver 8.0.27-0ubuntu0.20.04.1 for Linux on x86_64 ((Ubuntu)) Copyright (c) 2000, 2021, Oracle and/or its affiliates. 
    2.B Create the database. 
-    2.B.1 sudo mysql -uroot -p
+    2.B.1 Enter the command: sudo mysql -uroot -p
     2.B.2 When prompted enter your sudo password
-    2.B.3 When prompted enter a password for root user of the database. ***Please remember to store the database password***
+    2.B.3 When prompted enter a password for root user of the database. **Please remember to store the database password**
     2.B.4 You are now in the mysql command line. Enter the command: create database presence;
     2.B.4 Exit the mysql command line. Enter the command: exit
 
@@ -44,7 +42,7 @@ Copyright (c) 2000, 2021, Oracle and/or its affiliates.
 
 # Step 4: Install mbstring and composer
 
-Install mbstring first
+    Install mbstring first
 
     sudo apt-get install php7.0-mbstring
 
