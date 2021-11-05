@@ -23,8 +23,7 @@ Park it on a Raspberry Pi, hide it in a cupboard.
     1.O (Install the php7.0-opcache module. This may already be installed) sudo apt-get install php7.0-opcache 
 
 # Step 2: Confirm if the MySQL server is running
-    2.A  sudo service mysql status
-      If you receive the message  * MySQL is stopped. Then move on to step 2.A.2
+    2.A Enter the command: sudo service mysql status. If you receive the message  * MySQL is stopped. Then move on to step 2.A.2
     2.B (Start the MySQL server) sudo service mysql start. 
     2.C (Confirm if the MySQL server is running) sudo service mysql status
       Output should look something similar to this if this MySQL server is up and running:  * /usr/bin/mysqladmin  Ver 8.0.27-0ubuntu0.20.04.1 for Linux on x86_64 ((Ubuntu)) Copyright (c) 2000, 2021, Oracle and/or its affiliates. 
