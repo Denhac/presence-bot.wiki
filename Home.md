@@ -8,26 +8,25 @@ Park it on a Raspberry Pi, hide it in a cupboard.
 # Step 1: Install the necessary software first (Debian Based Linux Distro):
     1.A (Update distribution to latest version) sudo apt-get update 
     1.B (Upgrade distribution to latest version) sudo apt-get upgrade 
-   * 1.C (Install arp-scan) sudo apt-get install arp-scan 
-   * 1.D (Install mysql server) sudo apt-get install mysql-server
-   * 1.E (Install software-properties-common Caution: Adds management for additional software sources) sudo apt -y install software-properties-common 
-   * 1.F (Add additional software repository Caution: Adds management for additional software sources) sudo add-apt-repository ppa:ondrej/php
-   * 1.G (Additional Update distribution to latest version) sudo apt-get update 
-   1.H (Additional Upgrade distribution to latest version) sudo apt-get upgrade
-   1.I (Install php7.0) sudo apt -y install php7.0
-   1.J (Check the php version installed. The output should be PHP7.0.xx where xx is the latest patch version number) php -v
-   1.K (Install the mysql module for php7) sudo apt-get install php7.0-mysql 
-   1.L (Install curl, if not already installed) sudo apt-get install curl 
-   1.M (Install the curl module for php7) sudo apt-get install php7.0-curl
-   1.N (Install the libapache2-mod-php7.0 module for php7. This may already be installed) sudo apt-get install libapache2-mod-php7.0
-   1.O (Install the php7.0-opcache module. This may already be installed) sudo apt-get install php7.0-opcache 
+    1.C (Install arp-scan) sudo apt-get install arp-scan 
+    1.D (Install mysql server) sudo apt-get install mysql-server
+    1.E (Install software-properties-common Caution: Adds management for additional software sources) sudo apt -y install software-properties-common 
+    1.F (Add additional software repository Caution: Adds management for additional software sources) sudo add-apt-repository ppa:ondrej/php
+    1.G (Additional Update distribution to latest version) sudo apt-get update 
+    1.H (Additional Upgrade distribution to latest version) sudo apt-get upgrade
+    1.I (Install php7.0) sudo apt -y install php7.0
+    1.J (Check the php version installed. The output should be PHP7.0.xx where xx is the latest patch version number) php -v
+    1.K (Install the mysql module for php7) sudo apt-get install php7.0-mysql 
+    1.L (Install curl, if not already installed) sudo apt-get install curl 
+    1.M (Install the curl module for php7) sudo apt-get install php7.0-curl
+    1.N (Install the libapache2-mod-php7.0 module for php7. This may already be installed) sudo apt-get install libapache2-mod-php7.0
+    1.O (Install the php7.0-opcache module. This may already be installed) sudo apt-get install php7.0-opcache 
 
 # Step 2: Create a MySQL database and root database user
-
-   2.A (Confirm if the MySQL server is running) sudo service mysql status
-      If you receive the message  * MySQL is stopped. Then move on to step 2.A.1
-      2.A.1 (Start the MySQL server) sudo service mysql start. 
-      2.A.2 (Confirm if the MySQL server is running) sudo service mysql status
+    2.A.1 (Confirm if the MySQL server is running) sudo service mysql status
+      If you receive the message  * MySQL is stopped. Then move on to step 2.A.2
+    2.A.2 (Start the MySQL server) sudo service mysql start. 
+    2.A.3 (Confirm if the MySQL server is running) sudo service mysql status
       Output should look something similar to this if this MySQL server is up and running:  * /usr/bin/mysqladmin  Ver 8.0.27-0ubuntu0.20.04.1 for Linux on x86_64 ((Ubuntu))
 Copyright (c) 2000, 2021, Oracle and/or its affiliates. 
 
