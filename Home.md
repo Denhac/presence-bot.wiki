@@ -30,9 +30,9 @@ Park it on a Raspberry Pi, hide it in a cupboard.
 
 # Step 3: Create a MySQL database and root database user   
     3.A Enter the command: sudo mysql -uroot -p
-    * When prompted enter your sudo password
-    * When prompted enter a password for root user of the database. **Please remember to store the database password**
-    * You are now in the mysql command line.
+     *When prompted enter your sudo password
+     *When prompted enter a password for root user of the database. **Please remember to store the database password**
+     *You are now in the mysql command line.
     3.B (Create the database.)  Enter the command: create database presence;
     3.C Exit the mysql command line. Enter the command: exit
 
