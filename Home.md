@@ -6,13 +6,13 @@ Park it on a Raspberry Pi, hide it in a cupboard.
 # Setup
 
 # Step 1: Install the necessary software first (Debian Based Linux Distro):
-   1.A (Update distribution to latest version) sudo apt-get update 
-   1.B (Upgrade distribution to latest version) sudo apt-get upgrade 
-   1.C (Install arp-scan) sudo apt-get install arp-scan 
-   1.D (Install mysql server) sudo apt-get install mysql-server
-   1.E (Install software-properties-common Caution: Adds management for additional software sources) sudo apt -y install software-properties-common 
-   1.F (Add additional software repository Caution: Adds management for additional software sources) sudo add-apt-repository ppa:ondrej/php
-   1.G (Additional Update distribution to latest version) sudo apt-get update 
+   * 1.A (Update distribution to latest version) sudo apt-get update 
+   * 1.B (Upgrade distribution to latest version) sudo apt-get upgrade 
+   * 1.C (Install arp-scan) sudo apt-get install arp-scan 
+   * 1.D (Install mysql server) sudo apt-get install mysql-server
+   * 1.E (Install software-properties-common Caution: Adds management for additional software sources) sudo apt -y install software-properties-common 
+   * 1.F (Add additional software repository Caution: Adds management for additional software sources) sudo add-apt-repository ppa:ondrej/php
+   * 1.G (Additional Update distribution to latest version) sudo apt-get update 
    1.H (Additional Upgrade distribution to latest version) sudo apt-get upgrade
    1.I (Install php7.0) sudo apt -y install php7.0
    1.J (Check the php version installed. The output should be PHP7.0.xx where xx is the latest patch version number) php -v
